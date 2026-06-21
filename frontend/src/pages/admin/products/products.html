@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <title>Productos - Admin Food Store</title>
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <h2>🍔 Food Store</h2>
+            <p class="sidebar-subtitle">Administracion</p>
+            <nav>
+                <ul>
+                    <li><a href="/src/pages/admin/home/home.html">Dashboard</a></li>
+                    <li><a href="/src/pages/admin/categories/categories.html">Categorias</a></li>
+                    <li><a href="/src/pages/admin/products/products.html" class="activo">Productos</a></li>
+                    <li><a href="/src/pages/admin/orders/orders.html">Pedidos</a></li>
+                    <li><a href="/src/pages/store/home/home.html">Ver Tienda</a></li>
+                </ul>
+            </nav>
+            <button id="logoutButton" class="btn-logout">Cerrar Sesion</button>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="admin-main">
+            <div class="admin-page-header">
+                <h1>Gestion de Productos</h1>
+                <button id="btn-nuevo-producto" class="btn-primary">+ Nuevo Producto</button>
+            </div>
+
+            <table class="admin-tabla">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Imagen</th>
+                        <th>Nombre</th>
+                        <th>Descripcion</th>
+                        <th>Precio</th>
+                        <th>Categoria</th>
+                        <th>Stock</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-productos"></tbody>
+            </table>
+        </main>
+
+    </div>
+
+    <!-- Modal crear/editar -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Nuevo Producto</h3>
+                <button id="btn-cerrar-modal" class="btn-cerrar">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="form-producto">
+                    <label>Nombre</label>
+                    <input type="text" id="prod-nombre" placeholder="Nombre del producto" required>
+
+                    <label>Descripcion</label>
+                    <textarea id="prod-descripcion" placeholder="Descripcion..."></textarea>
+
+                    <label>Precio</label>
+                    <input type="number" id="prod-precio" placeholder="0" min="1" required>
+
+                    <label>Stock</label>
+                    <input type="number" id="prod-stock" placeholder="0" min="0" required>
+
+                    <label>Categoria</label>
+                    <select id="prod-categoria" required>
+                        <option value="">Selecciona una categoria</option>
+                    </select>
+
+                    <label>URL de Imagen</label>
+                    <input type="text" id="prod-imagen" placeholder="https://ejemplo.com/imagen.jpg">
+
+                    <div class="form-check">
+                        <input type="checkbox" id="prod-disponible" checked>
+                        <label for="prod-disponible">Producto disponible</label>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Guardar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./products.ts"></script>
+</body>
+</html>

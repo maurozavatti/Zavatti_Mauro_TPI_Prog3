@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <title>Food Store - Catalogo</title>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="/src/pages/store/home/home.html" class="navbar-brand">🍔 Food Store</a>
+        <nav class="navbar-nav">
+            <a href="/src/pages/store/home/home.html">Inicio</a>
+            <a href="/src/pages/client/orders/orders.html">Mis Pedidos</a>
+            <a href="/src/pages/admin/home/home.html" id="link-admin">Administracion</a>
+            <span id="usuario-nombre"></span>
+            <a href="/src/pages/store/cart/cart.html">
+                🛒 Carrito <span id="carrito-count">0</span>
+            </a>
+            <button id="logoutButton" class="btn-logout">Cerrar Sesion</button>
+        </nav>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <h3>Categorias</h3>
+            <ul id="lista-categorias"></ul>
+        </aside>
+
+        <main class="main-catalogo">
+            <div class="barra-filtros">
+                <input
+                    type="text"
+                    id="inputBusqueda"
+                    placeholder="Buscar productos..."
+                >
+                <select id="selectOrden">
+                    <option value="">Ordenar por</option>
+                    <option value="nombre-az">Nombre A-Z</option>
+                    <option value="nombre-za">Nombre Z-A</option>
+                    <option value="precio-asc">Precio: menor a mayor</option>
+                    <option value="precio-desc">Precio: mayor a menor</option>
+                </select>
+            </div>
+
+            <h2 id="titulo-seccion">Todos los Productos</h2>
+
+            <section id="contenedor-productos"></section>
+
+            <div id="mensaje-vacio" style="display:none;" class="mensaje-estado">
+                🔍 No se encontraron productos.
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="./home.ts"></script>
+</body>
+</html>

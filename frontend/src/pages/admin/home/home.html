@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <title>Dashboard - Admin Food Store</title>
+</head>
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <h2>🍔 Food Store</h2>
+            <p class="sidebar-subtitle">Administracion</p>
+            <nav>
+                <ul>
+                    <li><a href="/src/pages/admin/home/home.html" class="activo">Dashboard</a></li>
+                    <li><a href="/src/pages/admin/categories/categories.html">Categorias</a></li>
+                    <li><a href="/src/pages/admin/products/products.html">Productos</a></li>
+                    <li><a href="/src/pages/admin/orders/orders.html">Pedidos</a></li>
+                    <li><a href="/src/pages/store/home/home.html">Ver Tienda</a></li>
+                </ul>
+            </nav>
+            <button id="logoutButton" class="btn-logout">Cerrar Sesion</button>
+        </aside>
+
+        <!-- Contenido principal -->
+        <main class="admin-main">
+            <h1>Panel de Administracion</h1>
+
+            <!-- Tarjetas de estadísticas -->
+            <div id="stats-container" class="stats-grid"></div>
+
+            <!-- Resumen detallado -->
+            <section class="resumen-section">
+                <div id="resumen-container"></div>
+            </section>
+        </main>
+
+    </div>
+
+    <script type="module" src="./home.ts"></script>
+</body>
+</html>

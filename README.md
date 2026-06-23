@@ -61,11 +61,6 @@ cd backend
 | Administrador | admin@foodstore.com | admin123 |
 | Cliente | cliente@food.com | cliente123 |
 
----
-
-## Video Demostración
-
-🎥 [Ver video en YouTube](https://youtu.be/2LSrVgvfqls)
 
 ---
 
